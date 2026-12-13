@@ -1,0 +1,39 @@
+[project]
+name = "wiki-stream-pulse"
+version = "0.1.0"
+description = "Real-time pipeline over the Wikimedia change stream: event-time windows, watermarks, spike detection, Parquet + DuckDB and a live dashboard"
+authors = [{ name = "David Quintela" }]
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "pyarrow>=26.0.1",
+]
+
+[project.optional-dependencies]
+dashboard = [
+    "plotly>=7.2.0",
+    "streamlit>=1.68.0",
+]
+
+[project.scripts]
+wikipulse = "wiki_stream_pulse.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
